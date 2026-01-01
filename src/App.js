@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import Navbar from "./components/Navbar";
 import HomePage from "./pages/HomePage";
 import RolesSection from "./components/RolesSection";
+import Footer from "./components/Footer";
 import "./index.css";
 
 const BACKGROUND_IMAGES = [
@@ -63,6 +64,7 @@ function App() {
 
           {/* BOTTOM BLOCK: The Roles List */}
           <RolesSection /> 
+          <Footer />
         </main>
       </div>
     </Router>

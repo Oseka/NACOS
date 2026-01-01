@@ -119,11 +119,13 @@ body {
    4. NAVBAR
    ========================================= */
 
+/* =========================================
+   4. NAVBAR (UPDATED WITH LINKS)
+   ========================================= */
 .main-navbar {
   position: absolute; 
   top: 0;
   width: 100%;
-  /* Reduced padding from 1.2rem to 0.6rem */
   padding: 0.5rem 0; 
   z-index: 1000;
   background: rgba(15, 23, 42, 0.4);
@@ -136,14 +138,21 @@ body {
 .navbar-content {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 15px; /* Slightly tighter gap */
+  /* CHANGE: justify-content to space-between to push links to the right */
+  justify-content: space-between; 
   max-width: 1200px;
   margin: 0 auto;
+  padding: 0 20px; /* Added padding so items don't touch screen edges */
+}
+
+/* Group the Logo and Title together on the left */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
 .navbar-logo {
-  /* Reduced height from 60px to 40px */
   height: 40px; 
   width: auto;
   filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.3));
@@ -152,7 +161,6 @@ body {
 .navbar-title {
   color: #ffffff;
   font-family: var(--font-heading);
-  /* Reduced font size from 1.6rem to 1.2rem */
   font-size: 1.2rem; 
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -163,10 +171,64 @@ body {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: shine 4s linear infinite;
+  margin: 0;
 }
 
+/* NEW: Nav Links Container */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px; /* Space between links */
+  margin: 0;
+  padding: 0;
+}
 
+/* NEW: Individual Link Styling */
+.nav-links li a, 
+.nav-links li button {
+  color: var(--white);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
 
+.nav-links li a:hover, 
+.nav-links li button:hover {
+  opacity: 1;
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+/* Animations */
+@keyframes navSlideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* Responsive: Hide links or stack them on very small screens */
+@media (max-width: 768px) {
+  .navbar-title {
+    font-size: 0.9rem;
+  }
+  .nav-links {
+    gap: 10px;
+  }
+  .nav-links li a, .nav-links li button {
+    font-size: 0.7rem;
+  }
+}
 /* =========================================
    5. LOGIN & COMPONENTS
    ========================================= */
@@ -229,7 +291,7 @@ body {
 
  width: 100%;
 
- max-width: 1200px;
+ max-width: 1400px;
 
  margin: 0 auto; /* Centers the content block */
 
@@ -267,9 +329,10 @@ body {
 
  display: grid;
 
- grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+ grid-template-columns: repeat(4, 1fr); /* 4 columns */
 
- gap: 40px;
+ gap: 20px;
+ align-items: start;
 
 }
 
@@ -283,13 +346,14 @@ body {
 
  border-bottom: 2px solid var(--primary);
 
- padding-bottom: 15px;
+ padding-bottom: 10px;
 
- margin-bottom: 25px;
+ margin-bottom: 20px;
 
- font-size: 1.6rem;
+ font-size: 1.3rem;
 
  font-style: italic;
+ white-space: nowrap;
 
 }
 
@@ -301,15 +365,16 @@ body {
 
 backdrop-filter: blur(10px);
 
-padding: 25px;
+padding: 15px;
 
  border-radius: 15px;
 
- margin-bottom: 25px;
+ margin-bottom: 20px;
 
  border: 1px solid rgba(255, 255, 255, 0.08);
 
  transition: all 0.4s ease;
+ word-wrap: break-word;
 
 }
 
@@ -351,9 +416,9 @@ padding: 25px;
 
  font-family: var(--font-body);
 
- font-size: 1rem;
+ font-size: 0.9rem;
 
- line-height: 1.7;
+ line-height: 1.5;
 
  color: rgba(255, 255, 255, 0.75);
 
@@ -517,12 +582,126 @@ background: rgba(255, 255, 255, 0.03);
 
 
 
+/* =========================================
+   8. FOOTER STYLING
+   ========================================= */
+.main-footer {
+  background: #0a0f1a; /* Darker than the body for contrast */
+  color: var(--white);
+  padding: 60px 20px 20px;
+  border-top: 1px solid rgba(16, 185, 129, 0.2);
+  margin-top: 80px;
+}
 
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr; /* Brand gets more space */
+  gap: 40px;
+}
+
+.footer-col h2.footer-logo {
+  font-family: var(--font-heading);
+  color: var(--accent);
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.footer-col h3 {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.footer-tagline {
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+/* Link Styling */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+.footer-col a, .footer-col button {
+  color: var(--text-muted);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.footer-col a:hover, .footer-col button:hover {
+  color: var(--accent);
+}
+
+/* Social Icons Placeholder Styling */
+.social-links {
+  display: flex;
+  gap: 15px;
+}
+
+.social-links a {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+}
+
+/* Bottom Copyright Bar */
+.footer-bottom {
+  max-width: 1400px;
+  margin: 60px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-bottom span {
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Responsive Footer */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .footer-col h2, .footer-tagline {
+    margin: 0 auto 15px;
+  }
+  .social-links {
+    justify-content: center;
+  }
+}
 
 
 
 /* =========================================
-   8. KEYFRAMES
+   9. KEYFRAMES
    ========================================= */
 @keyframes navSlideDown {
   from { transform: translateY(-100%); opacity: 0; }
@@ -542,4 +721,16 @@ background: rgba(255, 255, 255, 0.03);
   0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
   70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
   100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+/* RESPONSIVE: If the screen is too small for 4 in a row, it gracefully stacks */
+@media (max-width: 1024px) {
+  .roles-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2x2 layout for tablets */
+  }
+}
+
+@media (max-width: 600px) {
+  .roles-grid {
+    grid-template-columns: 1fr; /* 1 column for mobile */
+  }
 }
